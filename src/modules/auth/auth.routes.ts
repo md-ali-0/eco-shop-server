@@ -15,8 +15,10 @@ import {
   forgotPasswordSchema,
   loginSchema,
   registerSchema,
+  resendVerificationEmailSchema,
   resetPasswordSchema,
   resetPasswordWithOtpSchema,
+  verifyEmailSchema,
   verifyOtpSchema,
 } from './auth.validation'
 
@@ -133,7 +135,7 @@ export class AuthRoutes {
                       email: profile.emails?.[0]?.value || `${profile.id}@google.com`,
                       name: profile.displayName,
                       googleId: profile.id,
-                      role: Role.USER, // Default role for new OAuth users
+                      role: Role.CUSTOMER
                     },
                     include: {
                       userPermissions: {
@@ -213,6 +215,25 @@ export class AuthRoutes {
           authRateLimiter,
           validate(resetPasswordWithOtpSchema, 'body'),
           this.authController.resetPasswordWithOtp,
+        );
+
+        // Email verification routes
+        this.router.post(
+          '/send-verification',
+          authRateLimiter,
+          this.authController.sendVerificationEmail,
+        );
+        this.router.post(
+          '/verify-email',
+          authRateLimiter,
+          validate(verifyEmailSchema, 'body'),
+          this.authController.verifyEmail,
+        );
+        this.router.post(
+          '/resend-verification',
+          authRateLimiter,
+          validate(resendVerificationEmailSchema, 'body'),
+          this.authController.resendVerificationEmail,
         );
 
     // Google OAuth routes

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Node.js ecommerce server boilerplate with Express, TypeScript, Prisma, PostgreSQL, Redis, and more.",
   "main": "dist/server.js",
+  "prisma": {
+    "schema": "./prisma"
+  },
   "scripts": {
     "start": "node dist/src/server.js",
     "dev": "nodemon --exec ts-node -r tsconfig-paths/register src/server.ts",

@@ -1,4 +1,5 @@
 import { HTTP_STATUS } from "@config/constants";
+import prisma from "@config/db";
 import i18n from "@config/i18n-compat";
 import { errorResponse, successResponse } from "@core/response.util";
 import type { NextFunction, Request, Response } from "express";
@@ -231,4 +232,90 @@ resetPasswordWithOtp = async (req: Request, res: Response, next: NextFunction) =
     next(error);
   }
 };
+
+  // ================================================================
+  // EMAIL VERIFICATION ENDPOINTS
+  // ================================================================
+
+  /**
+   * Send email verification link
+   */
+  sendVerificationEmail = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (!req.user) {
+        return errorResponse(res, i18n.__('auth.user_not_authenticated'), 401, {
+          path: req.path,
+          message: i18n.__('auth.user_not_authenticated')
+        });
+      }
+
+      const user = await prisma.user.findUnique({ where: { id: req.user.id } });
+      
+      if (!user) {
+        return errorResponse(res, i18n.__('auth.user_not_found'), 404, {
+          path: req.path,
+          message: i18n.__('auth.user_not_found')
+        });
+      }
+
+      if (user.emailVerified) {
+        return errorResponse(res, i18n.__('errors.email_already_verified'), 400, {
+          path: req.path,
+          message: i18n.__('errors.email_already_verified')
+        });
+      }
+
+      const result = await this.authService.sendEmailVerification(
+        user.id,
+        user.email,
+        user.name || 'User'
+      );
+      
+      successResponse(res, result.message);
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * Verify email with token
+   */
+  verifyEmail = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { token } = req.body;
+
+      if (!token) {
+        return errorResponse(res, i18n.__('errors.verification_token_required'), 400, {
+          path: req.path,
+          message: i18n.__('errors.verification_token_required')
+        });
+      }
+
+      const result = await this.authService.verifyEmail(token);
+      successResponse(res, result.message, result.user);
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  /**
+   * Resend verification email
+   */
+  resendVerificationEmail = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { email } = req.body;
+
+      if (!email) {
+        return errorResponse(res, i18n.__('errors.email_required'), 400, {
+          path: req.path,
+          message: i18n.__('errors.email_required')
+        });
+      }
+
+      const result = await this.authService.resendVerificationEmail(email);
+      successResponse(res, result.message);
+    } catch (error) {
+      next(error);
+    }
+  };
 }

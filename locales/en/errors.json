@@ -53,6 +53,22 @@
     "cloudinary_configuration_missing": "Cloudinary configuration missing.",
     "failed_to_upload_file_to_cloudinary": "Failed to upload file to Cloudinary.",
     "failed_to_retrieve_file_from_cloudinary": "Failed to retrieve file from Cloudinary.",
-    "failed_to_delete_file_from_cloudinary": "Failed to delete file from Cloudinary."
+    "failed_to_delete_file_from_cloudinary": "Failed to delete file from Cloudinary.",
+    "invalid_verification_token": "Invalid or expired verification token.",
+    "email_already_verified": "Email address is already verified.",
+    "email_verification_required": "Email verification is required to access this feature. Please check your inbox for the verification link.",
+    "verification_token_required": "Verification token is required.",
+    "email_required": "Email address is required.",
+    "failed_to_send_email": "Failed to send email. Please try again later.",
+    "vendor_not_found": "Vendor not found.",
+    "vendor_already_active": "You already have an active vendor account.",
+    "vendor_application_already_pending": "You already have a pending vendor application.",
+    "vendor_no_permission": "You do not have permission to perform this action on this vendor.",
+    "vendor_owner_only": "Only the vendor owner can perform this action.",
+    "vendor_already_member": "User is already a team member.",
+    "vendor_member_not_found": "Team member not found.",
+    "vendor_address_not_found": "Address not found.",
+    "vendor_already_reviewed": "You have already reviewed this vendor.",
+    "vendor_review_not_found": "Review not found."
   }
 }

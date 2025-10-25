@@ -347,4 +347,95 @@ export class AuthService {
       console.error('Failed to log user activity:', error);
     }
   }
+
+  // ================================================================
+  // EMAIL VERIFICATION METHODS
+  // ================================================================
+
+  // Send email verification
+  async sendEmailVerification(userId: string, email: string, name: string) {
+    // Generate verification token
+    const verificationToken = crypto.randomBytes(32).toString('hex');
+
+    // Update user with verification token
+    await prisma.user.update({
+      where: { id: userId },
+      data: { verificationToken },
+    });
+
+    // Send verification email
+    try {
+      await emailService.sendEmailVerification(email, name || 'User', verificationToken);
+      return { message: i18n.__('auth.verification_email_sent') };
+    } catch (error) {
+      console.error('Failed to send verification email:', error);
+      throw new BadRequestError(
+        'Failed to send verification email',
+        'errors.failed_to_send_email',
+      );
+    }
+  }
+
+  // Verify email with token
+  async verifyEmail(token: string) {
+    // Find user with this verification token
+    const user = await prisma.user.findFirst({
+      where: {
+        verificationToken: token,
+        emailVerified: false,
+      },
+    });
+
+    if (!user) {
+      throw new BadRequestError(
+        i18n.__('errors.invalid_verification_token'),
+        'errors.invalid_verification_token',
+      );
+    }
+
+    // Mark email as verified
+    await prisma.user.update({
+      where: { id: user.id },
+      data: {
+        emailVerified: true,
+        emailVerifiedAt: new Date(),
+        verificationToken: null, // Clear the token
+      },
+    });
+
+    // Send confirmation email
+    try {
+      await emailService.sendEmailVerifiedConfirmation(user.email, user.name || 'User');
+    } catch (error) {
+      console.error('Failed to send verification confirmation email:', error);
+    }
+
+    return {
+      message: i18n.__('auth.email_verified_successfully'),
+      user: {
+        id: user.id,
+        email: user.email,
+        emailVerified: true,
+      },
+    };
+  }
+
+  // Resend verification email
+  async resendVerificationEmail(email: string) {
+    const user = await prisma.user.findUnique({ where: { email } });
+
+    if (!user) {
+      // Don't reveal if user exists
+      return { message: i18n.__('auth.verification_email_sent') };
+    }
+
+    if (user.emailVerified) {
+      throw new BadRequestError(
+        i18n.__('errors.email_already_verified'),
+        'errors.email_already_verified',
+      );
+    }
+
+    return await this.sendEmailVerification(user.id, user.email, user.name || 'User');
+  }
 }

@@ -71,9 +71,23 @@ export const resetPasswordWithOtpSchema = z
     path: ['confirmPassword'],
   });
 
+// Email Verification Schemas
+export const verifyEmailSchema = z.object({
+  token: z.string().min(1, 'Verification token is required'),
+});
+
+export const resendVerificationEmailSchema = z.object({
+  email: z
+    .string()
+    .email(i18n.__('validation.email_invalid'))
+    .min(1, i18n.__('validation.email_required')),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
 export type VerifyOtpInput = z.infer<typeof verifyOtpSchema>;
 export type ResetPasswordWithOtpInput = z.infer<typeof resetPasswordWithOtpSchema>;
+export type VerifyEmailInput = z.infer<typeof verifyEmailSchema>;
+export type ResendVerificationEmailInput = z.infer<typeof resendVerificationEmailSchema>;

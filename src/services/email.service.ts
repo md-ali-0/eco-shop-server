@@ -187,6 +187,32 @@ export class EmailService {
     })
   }
 
+  async sendEmailVerification(userEmail: string, userName: string, verificationToken: string): Promise<boolean> {
+    return this.sendEmail({
+      to: userEmail,
+      subject: 'Verify Your Email Address',
+      template: 'email-verification',
+      context: {
+        name: userName,
+        verificationUrl: `${env.CORS_ORIGIN || 'http://localhost:3000'}/verify-email?token=${verificationToken}`,
+        expiryTime: '24 hours'
+      }
+    })
+  }
+
+  async sendEmailVerifiedConfirmation(userEmail: string, userName: string): Promise<boolean> {
+    return this.sendEmail({
+      to: userEmail,
+      subject: 'Email Verified Successfully',
+      template: 'email-verified',
+      context: {
+        name: userName,
+        verifiedDate: new Date().toLocaleDateString(),
+        dashboardUrl: `${env.CORS_ORIGIN || 'http://localhost:3000'}/dashboard`
+      }
+    })
+  }
+
   async sendCommentNotification(userEmail: string, authorName: string, commentData: any): Promise<boolean> {
     return this.sendEmail({
       to: userEmail,

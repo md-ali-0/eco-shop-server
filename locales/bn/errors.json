@@ -53,6 +53,22 @@
     "cloudinary_configuration_missing": "Cloudinary কনফিগারেশন অনুপস্থিত।",
     "failed_to_upload_file_to_cloudinary": "Cloudinary তে ফাইল আপলোড করতে ব্যর্থ হয়েছে।",
     "failed_to_retrieve_file_from_cloudinary": "Cloudinary থেকে ফাইল পুনরুদ্ধার করতে ব্যর্থ হয়েছে।",
-    "failed_to_delete_file_from_cloudinary": "Cloudinary থেকে ফাইল মুছে ফেলতে ব্যর্থ হয়েছে।"
+    "failed_to_delete_file_from_cloudinary": "Cloudinary থেকে ফাইল মুছে ফেলতে ব্যর্থ হয়েছে।",
+    "invalid_verification_token": "অবৈধ বা মেয়াদোত্তীর্ণ যাচাইকরণ টোকেন।",
+    "email_already_verified": "ইমেল ঠিকানা ইতিমধ্যে যাচাই করা হয়েছে।",
+    "email_verification_required": "এই বৈশিষ্ট্যটি অ্যাক্সেস করতে ইমেল যাচাইকরণ প্রয়োজন। যাচাইকরণ লিঙ্কের জন্য আপনার ইনবক্স পরীক্ষা করুন।",
+    "verification_token_required": "যাচাইকরণ টোকেন প্রয়োজন।",
+    "email_required": "ইমেল ঠিকানা প্রয়োজন।",
+    "failed_to_send_email": "ইমেল পাঠাতে ব্যর্থ হয়েছে। পরে আবার চেষ্টা করুন।",
+    "vendor_not_found": "বিক্রেতা পাওয়া যায়নি।",
+    "vendor_already_active": "আপনার ইতিমধ্যে একটি সক্রিয় বিক্রেতা অ্যাকাউন্ট রয়েছে।",
+    "vendor_application_already_pending": "আপনার ইতিমধ্যে একটি মুলতুবি বিক্রেতা আবেদন রয়েছে।",
+    "vendor_no_permission": "এই বিক্রেতার উপর এই ক্রিয়া সম্পাদন করার অনুমতি আপনার নেই।",
+    "vendor_owner_only": "শুধুমাত্র বিক্রেতা মালিক এই ক্রিয়া সম্পাদন করতে পারেন।",
+    "vendor_already_member": "ব্যবহারকারী ইতিমধ্যে একজন দলের সদস্য।",
+    "vendor_member_not_found": "দলের সদস্য পাওয়া যায়নি।",
+    "vendor_address_not_found": "ঠিকানা পাওয়া যায়নি।",
+    "vendor_already_reviewed": "আপনি ইতিমধ্যে এই বিক্রেতার পর্যালোচনা করেছেন।",
+    "vendor_review_not_found": "পর্যালোচনা পাওয়া যায়নি।"
   }
 }

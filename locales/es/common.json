@@ -77,5 +77,19 @@
   },
   "health": {
     "status_ok": "Aplicación saludable."
+  },
+  "vendor": {
+    "application_submitted": "Solicitud de vendedor enviada exitosamente",
+    "application_updated": "Solicitud de vendedor actualizada exitosamente",
+    "profile_updated": "Perfil de vendedor actualizado exitosamente",
+    "status_updated": "Estado de vendedor actualizado exitosamente",
+    "team_member_invited": "Miembro del equipo invitado exitosamente",
+    "team_member_updated": "Miembro del equipo actualizado exitosamente",
+    "team_member_removed": "Miembro del equipo eliminado exitosamente",
+    "address_created": "Dirección creada exitosamente",
+    "address_updated": "Dirección actualizada exitosamente",
+    "address_deleted": "Dirección eliminada exitosamente",
+    "review_submitted": "Reseña enviada exitosamente",
+    "review_response_added": "Respuesta añadida exitosamente"
   }
 }

@@ -15,5 +15,21 @@
   "foreign_key_constraint_failed": "Fallo de restricción de clave externa.",
   "api_key_missing": "Falta la clave API.",
   "invalid_api_key": "Clave API inválida.",
-  "too_many_requests": "Demasiadas solicitudes desde esta IP, por favor intente de nuevo en {{minutes}} minutos."
+  "too_many_requests": "Demasiadas solicitudes desde esta IP, por favor intente de nuevo en {{minutes}} minutos.",
+  "invalid_verification_token": "Token de verificación inválido o caducado.",
+  "email_already_verified": "La dirección de correo electrónico ya está verificada.",
+  "email_verification_required": "Se requiere verificación de correo electrónico para acceder a esta función. Por favor, revise su bandeja de entrada para el enlace de verificación.",
+  "verification_token_required": "Se requiere token de verificación.",
+  "email_required": "Se requiere dirección de correo electrónico.",
+  "failed_to_send_email": "Error al enviar el correo electrónico. Inténtelo de nuevo más tarde.",
+  "vendor_not_found": "Vendedor no encontrado.",
+  "vendor_already_active": "Ya tienes una cuenta de vendedor activa.",
+  "vendor_application_already_pending": "Ya tienes una solicitud de vendedor pendiente.",
+  "vendor_no_permission": "No tienes permiso para realizar esta acción en este vendedor.",
+  "vendor_owner_only": "Solo el propietario del vendedor puede realizar esta acción.",
+  "vendor_already_member": "El usuario ya es miembro del equipo.",
+  "vendor_member_not_found": "Miembro del equipo no encontrado.",
+  "vendor_address_not_found": "Dirección no encontrada.",
+  "vendor_already_reviewed": "Ya has reseñado este vendedor.",
+  "vendor_review_not_found": "Reseña no encontrada."
 }

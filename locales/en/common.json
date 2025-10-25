@@ -8,7 +8,9 @@
     "google_login_success": "Logged in successfully with Google.",
     "forgot_password_email_sent": "If the email exists, a password reset email has been sent.",
     "otp_verified_successfully": "OTP verified successfully.",
-    "password_reset_successful": "Password reset successful."
+    "password_reset_successful": "Password reset successful.",
+    "verification_email_sent": "Verification email sent successfully. Please check your inbox.",
+    "email_verified_successfully": "Email verified successfully! You now have full access to all features."
   },
   "user": {
     "users_retrieved_success": "Users retrieved successfully.",
@@ -129,5 +131,19 @@
   },
   "health": {
     "status_ok": "Application is healthy."
+  },
+  "vendor": {
+    "application_submitted": "Vendor application submitted successfully",
+    "application_updated": "Vendor application updated successfully",
+    "profile_updated": "Vendor profile updated successfully",
+    "status_updated": "Vendor status updated successfully",
+    "team_member_invited": "Team member invited successfully",
+    "team_member_updated": "Team member updated successfully",
+    "team_member_removed": "Team member removed successfully",
+    "address_created": "Address created successfully",
+    "address_updated": "Address updated successfully",
+    "address_deleted": "Address deleted successfully",
+    "review_submitted": "Review submitted successfully",
+    "review_response_added": "Response added successfully"
   }
 }

@@ -16,6 +16,12 @@ model User {
   googleId            String?          @unique
   failedLoginAttempts Int              @default(0)
   lockUntil           DateTime?
+  
+  // Email Verification
+  emailVerified       Boolean          @default(false)
+  emailVerifiedAt     DateTime?
+  verificationToken   String?          @unique
+  
   createdAt           DateTime         @default(now())
   updatedAt           DateTime         @updatedAt
   deletedAt           DateTime?
