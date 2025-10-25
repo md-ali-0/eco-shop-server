@@ -1,0 +1,74 @@
+// ================================================================
+// PAYMENT & TRANSACTIONS SCHEMA
+// ================================================================
+// Payment processing, refunds, and vendor payouts
+// Models: Payment, Refund, Payout
+// ================================================================
+
+model Payment {
+  id              String        @id @default(uuid())
+  orderId         String
+  order           Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amount          Decimal       @db.Decimal(15, 2)
+  currency        String        @default("USD")
+  method          PaymentMethod
+  status          PaymentStatus @default(PENDING)
+  gateway         String?
+  transactionId   String?       @unique
+  gatewayResponse Json?
+  last4           String?
+  cardBrand       String?
+  refundAmount    Decimal       @default(0) @db.Decimal(15, 2)
+  paidAt          DateTime?
+  failedAt        DateTime?
+  refundedAt      DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  refunds Refund[]
+
+  @@index([orderId])
+  @@index([transactionId])
+  @@index([status])
+  @@map("payments")
+}
+
+model Refund {
+  id              String        @id @default(uuid())
+  paymentId       String
+  payment         Payment       @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  amount          Decimal       @db.Decimal(15, 2)
+  reason          String?       @db.Text
+  status          PaymentStatus @default(PENDING)
+  refundId        String?       @unique
+  gatewayResponse Json?
+  processedAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([paymentId])
+  @@map("refunds")
+}
+
+model Payout {
+  id              String        @id @default(uuid())
+  vendorId        String
+  vendor          Vendor        @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  amount          Decimal       @db.Decimal(15, 2)
+  currency        String        @default("USD")
+  status          PaymentStatus @default(PENDING)
+  periodStart     DateTime
+  periodEnd       DateTime
+  method          String?
+  transferId      String?       @unique
+  gatewayResponse Json?
+  requestedAt     DateTime      @default(now())
+  processedAt     DateTime?
+  paidAt          DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([vendorId])
+  @@index([status])
+  @@map("payouts")
+}

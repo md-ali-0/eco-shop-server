@@ -1,0 +1,50 @@
+// ================================================================
+// SHIPPING & ADDRESSES SCHEMA
+// ================================================================
+// Customer addresses and shipping methods
+// Models: Address, ShippingMethod
+// ================================================================
+
+model Address {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation("UserAddresses", fields: [userId], references: [id], onDelete: Cascade)
+  firstName    String
+  lastName     String
+  phone        String?
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  country      String
+  postalCode   String
+  isDefault    Boolean  @default(false)
+  type         String   @default("SHIPPING")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  ordersShipping Order[] @relation("OrderShippingAddress")
+  ordersBilling  Order[] @relation("OrderBillingAddress")
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model ShippingMethod {
+  id              String   @id @default(uuid())
+  name            String
+  description     String?  @db.Text
+  carrier         String?
+  estimatedDays   Int?
+  basePrice       Decimal  @db.Decimal(15, 2)
+  pricePerKg      Decimal  @default(0) @db.Decimal(15, 2)
+  freeShippingMin Decimal? @db.Decimal(15, 2)
+  minWeight       Decimal? @db.Decimal(10, 2)
+  maxWeight       Decimal? @db.Decimal(10, 2)
+  countries       String[]
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("shipping_methods")
+}

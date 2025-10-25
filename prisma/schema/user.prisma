@@ -1,0 +1,63 @@
+// ================================================================
+// USER MANAGEMENT SCHEMA
+// ================================================================
+// Core user accounts, authentication, and permissions
+// Models: User, Permission, UserPermission
+// ================================================================
+
+model User {
+  id                  String           @id @default(uuid())
+  email               String           @unique
+  password            String?          // Nullable for OAuth users
+  name                String?
+  avatarId            String?          @unique
+  avatar              File?            @relation("UserAvatar", fields: [avatarId], references: [id])
+  role                Role             @default(CUSTOMER)
+  googleId            String?          @unique
+  failedLoginAttempts Int              @default(0)
+  lockUntil           DateTime?
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  deletedAt           DateTime?
+
+  // Relations
+  userPermissions   UserPermission[]
+  auditLogs         AuditLog[]         @relation("UserAuditLogs")
+  uploadedFiles     File[]             @relation("UserUploadedFiles")
+  
+  // E-Commerce Relations
+  vendor            Vendor?            @relation("UserVendor")
+  vendorMemberships VendorMember[]     @relation("VendorTeamMembers")
+  vendorReviews     VendorReview[]     @relation("VendorReviewsGiven")
+  addresses         Address[]          @relation("UserAddresses")
+  carts             Cart[]             @relation("UserCart")
+  wishlists         Wishlist[]         @relation("UserWishlist")
+  orders            Order[]            @relation("UserOrders")
+  productReviews    ProductReview[]    @relation("ProductReviewsGiven")
+  reviewVotes       ReviewVote[]       @relation("ReviewVotesGiven")
+  productQuestions  ProductQuestion[]  @relation("ProductQuestionsAsked")
+  productAnswers    ProductAnswer[]    @relation("ProductAnswersGiven")
+  couponUsages      CouponUsage[]      @relation("CouponUsages")
+  notifications     Notification[]     @relation("UserNotifications")
+
+  @@map("users")
+}
+
+model Permission {
+  id              String           @id @default(uuid())
+  name            String           @unique
+  description     String?
+  userPermissions UserPermission[]
+
+  @@map("permissions")
+}
+
+model UserPermission {
+  userId       String
+  permissionId String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([userId, permissionId])
+  @@map("user_permissions")
+}
