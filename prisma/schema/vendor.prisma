@@ -1,0 +1,118 @@
+// ================================================================
+// VENDOR & SHOP MANAGEMENT SCHEMA
+// ================================================================
+// Multi-vendor marketplace functionality
+// Models: Vendor, VendorMember, VendorAddress, VendorReview
+// ================================================================
+
+model Vendor {
+  id                    String        @id @default(uuid())
+  userId                String        @unique
+  user                  User          @relation("UserVendor", fields: [userId], references: [id], onDelete: Cascade)
+  businessName          String
+  slug                  String        @unique
+  description           String?       @db.Text
+  logoId                String?       @unique
+  logo                  File?         @relation("VendorLogo", fields: [logoId], references: [id])
+  bannerId              String?       @unique
+  banner                File?         @relation("VendorBanner", fields: [bannerId], references: [id])
+  email                 String
+  phone                 String?
+  website               String?
+  taxId                 String?
+  businessLicense       String?
+  status                VendorStatus  @default(PENDING)
+  verifiedAt            DateTime?
+  rejectionReason       String?       @db.Text
+  suspensionReason      String?       @db.Text
+  commissionRate        Decimal       @default(10.00) @db.Decimal(5, 2)
+  subscriptionTier      String        @default("FREE")
+  subscriptionExpiresAt DateTime?
+  totalSales            Decimal       @default(0) @db.Decimal(15, 2)
+  totalOrders           Int           @default(0)
+  rating                Decimal?      @db.Decimal(3, 2)
+  ratingCount           Int           @default(0)
+  returnPolicy          String?       @db.Text
+  shippingPolicy        String?       @db.Text
+  termsOfService        String?       @db.Text
+  businessHours         Json?
+  timezone              String        @default("UTC")
+  stripeAccountId       String?
+  paypalEmail           String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  deletedAt             DateTime?
+
+  products      Product[]
+  orders        Order[]         @relation("VendorOrders")
+  vendorMembers VendorMember[]
+  payouts       Payout[]
+  reviews       VendorReview[]
+  addresses     VendorAddress[]
+
+  @@index([userId])
+  @@index([slug])
+  @@index([status])
+  @@index([email])
+  @@map("vendors")
+}
+
+model VendorMember {
+  id          String     @id @default(uuid())
+  vendorId    String
+  vendor      Vendor     @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User       @relation("VendorTeamMembers", fields: [userId], references: [id], onDelete: Cascade)
+  role        VendorRole @default(STAFF)
+  permissions Json?
+  invitedBy   String?
+  invitedAt   DateTime   @default(now())
+  acceptedAt  DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@unique([vendorId, userId])
+  @@map("vendor_members")
+}
+
+model VendorAddress {
+  id           String   @id @default(uuid())
+  vendorId     String
+  vendor       Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  country      String
+  postalCode   String
+  latitude     Decimal? @db.Decimal(10, 8)
+  longitude    Decimal? @db.Decimal(11, 8)
+  isDefault    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("vendor_addresses")
+}
+
+model VendorReview {
+  id              String    @id @default(uuid())
+  vendorId        String
+  vendor          Vendor    @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User      @relation("VendorReviewsGiven", fields: [userId], references: [id], onDelete: Cascade)
+  orderId         String?
+  rating          Int
+  productQuality  Int?
+  shippingSpeed   Int?
+  customerService Int?
+  comment         String?   @db.Text
+  response        String?   @db.Text
+  respondedAt     DateTime?
+  isVerified      Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([vendorId])
+  @@index([userId])
+  @@map("vendor_reviews")
+}

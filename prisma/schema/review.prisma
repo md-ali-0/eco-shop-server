@@ -1,0 +1,82 @@
+// ================================================================
+// REVIEWS & RATINGS SCHEMA
+// ================================================================
+// Product reviews, voting, and Q&A system
+// Models: ProductReview, ReviewVote, ProductQuestion, ProductAnswer
+// ================================================================
+
+model ProductReview {
+  id              String   @id @default(uuid())
+  productId       String
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User     @relation("ProductReviewsGiven", fields: [userId], references: [id], onDelete: Cascade)
+  orderId         String?
+  rating          Int
+  title           String?
+  content         String   @db.Text
+  pros            String?  @db.Text
+  cons            String?  @db.Text
+  images          Json?
+  videos          Json?
+  isVerified      Boolean  @default(false)
+  isApproved      Boolean  @default(false)
+  helpfulCount    Int      @default(0)
+  notHelpfulCount Int      @default(0)
+  vendorResponse  String?  @db.Text
+  respondedAt     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  votes ReviewVote[]
+
+  @@index([productId])
+  @@index([userId])
+  @@map("product_reviews")
+}
+
+model ReviewVote {
+  id        String        @id @default(uuid())
+  reviewId  String
+  review    ProductReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User          @relation("ReviewVotesGiven", fields: [userId], references: [id], onDelete: Cascade)
+  isHelpful Boolean
+  createdAt DateTime      @default(now())
+
+  @@unique([reviewId, userId])
+  @@map("review_votes")
+}
+
+model ProductQuestion {
+  id         String   @id @default(uuid())
+  productId  String
+  userId     String
+  user       User     @relation("ProductQuestionsAsked", fields: [userId], references: [id], onDelete: Cascade)
+  question   String   @db.Text
+  isApproved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  answers ProductAnswer[]
+
+  @@map("product_questions")
+}
+
+model ProductAnswer {
+  id         String          @id @default(uuid())
+  questionId String
+  question   ProductQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User            @relation("ProductAnswersGiven", fields: [userId], references: [id], onDelete: Cascade)
+  answer     String          @db.Text
+  isVendor   Boolean         @default(false)
+  isApproved Boolean         @default(false)
+  upvotes    Int             @default(0)
+  downvotes  Int             @default(0)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@index([questionId])
+  @@map("product_answers")
+}

@@ -1,0 +1,118 @@
+// ================================================================
+// SHARED MODELS SCHEMA
+// ================================================================
+// Shared infrastructure models used across domains
+// Models: File, AuditLog, PasswordReset, Newsletter, Contact
+// ================================================================
+
+model File {
+  id           String          @id @default(uuid())
+  filename     String
+  mimeType     String
+  size         Int
+  url          String
+  path         String?
+  provider     StorageProvider
+  uploadedById String?
+  uploadedBy   User?           @relation("UserUploadedFiles", fields: [uploadedById], references: [id])
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  deletedAt    DateTime?       @db.Timestamp(6)
+
+  avatarUser            User?             @relation("UserAvatar")
+  vendorLogos           Vendor[]          @relation("VendorLogo")
+  vendorBanners         Vendor[]          @relation("VendorBanner")
+  productCategoryImages ProductCategory[] @relation("CategoryImage")
+  productFeaturedImages Product[]         @relation("ProductFeaturedImage")
+  variantImages         ProductVariant[]  @relation("VariantImage")
+  productGalleryImages  ProductImage[]    @relation("ProductGallery")
+  auditLogs             AuditLog[]
+
+  @@map("files")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  entityType String
+  entityId   String
+  action     String
+  oldValue   Json?
+  newValue   Json?
+  changedBy  String?
+  ipAddress  String?
+  userAgent  String?
+  timestamp  DateTime @default(now())
+  userId     String?  @map("user_id")
+  user       User?    @relation("UserAuditLogs", fields: [userId], references: [id])
+  fileId     String?  @map("file_id")
+  file       File?    @relation(fields: [fileId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([changedBy])
+  @@map("audit_logs")
+}
+
+model PasswordReset {
+  id        String    @id @default(uuid())
+  email     String
+  token     String    @unique
+  otp       String    @unique
+  type      ResetType
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([email])
+  @@index([token])
+  @@index([otp])
+  @@map("password_resets")
+}
+
+model Newsletter {
+  id             String    @id @default(uuid())
+  email          String    @unique
+  firstName      String?
+  lastName       String?
+  isActive       Boolean   @default(true)
+  subscribedAt   DateTime  @default(now())
+  unsubscribedAt DateTime?
+  ipAddress      String?
+  userAgent      String?
+  source         String?
+  preferences    Json?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([email])
+  @@index([isActive])
+  @@map("newsletters")
+}
+
+model Contact {
+  id         String    @id @default(uuid())
+  name       String
+  email      String
+  subject    String
+  message    String
+  phone      String?
+  company    String?
+  category   String?
+  priority   String    @default("normal")
+  status     String    @default("new")
+  ipAddress  String?
+  userAgent  String?
+  source     String?
+  adminNotes String?
+  repliedAt  DateTime?
+  repliedBy  String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([priority])
+  @@index([category])
+  @@index([createdAt])
+  @@map("contacts")
+}

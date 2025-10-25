@@ -1,0 +1,118 @@
+// ================================================================
+// ORDER MANAGEMENT SCHEMA
+// ================================================================
+// Complete order lifecycle management
+// Models: Order, OrderItem, OrderTracking, OrderReturn
+// ================================================================
+
+model Order {
+  id                String          @id @default(uuid())
+  orderNumber       String          @unique
+  userId            String
+  user              User            @relation("UserOrders", fields: [userId], references: [id])
+  vendorId          String?
+  vendor            Vendor?         @relation("VendorOrders", fields: [vendorId], references: [id])
+  parentOrderId     String?
+  parentOrder       Order?          @relation("OrderSplit", fields: [parentOrderId], references: [id])
+  subOrders         Order[]         @relation("OrderSplit")
+  status            OrderStatus     @default(PENDING)
+  shippingAddressId String?
+  shippingAddress   Address?        @relation("OrderShippingAddress", fields: [shippingAddressId], references: [id])
+  billingAddressId  String?
+  billingAddress    Address?        @relation("OrderBillingAddress", fields: [billingAddressId], references: [id])
+  subtotal          Decimal         @db.Decimal(15, 2)
+  taxAmount         Decimal         @default(0) @db.Decimal(15, 2)
+  shippingCost      Decimal         @default(0) @db.Decimal(15, 2)
+  discountAmount    Decimal         @default(0) @db.Decimal(15, 2)
+  total             Decimal         @db.Decimal(15, 2)
+  couponId          String?
+  coupon            Coupon?         @relation(fields: [couponId], references: [id])
+  couponCode        String?
+  paymentMethod     PaymentMethod?
+  paymentStatus     PaymentStatus   @default(PENDING)
+  shippingMethod    String?
+  trackingNumber    String?
+  carrier           String?
+  shippingStatus    ShippingStatus?
+  estimatedDelivery DateTime?
+  customerNotes     String?         @db.Text
+  adminNotes        String?         @db.Text
+  placedAt          DateTime        @default(now())
+  confirmedAt       DateTime?
+  shippedAt         DateTime?
+  deliveredAt       DateTime?
+  cancelledAt       DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  items    OrderItem[]
+  payments Payment[]
+  returns  OrderReturn[]
+  tracking OrderTracking[]
+
+  @@index([userId])
+  @@index([vendorId])
+  @@index([orderNumber])
+  @@index([status])
+  @@index([placedAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id          String          @id @default(uuid())
+  orderId     String
+  order       Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product         @relation(fields: [productId], references: [id])
+  variantId   String?
+  variant     ProductVariant? @relation(fields: [variantId], references: [id])
+  productName String
+  variantName String?
+  sku         String?
+  quantity    Int
+  price       Decimal         @db.Decimal(15, 2)
+  total       Decimal         @db.Decimal(15, 2)
+  tax         Decimal         @default(0) @db.Decimal(15, 2)
+  discount    Decimal         @default(0) @db.Decimal(15, 2)
+  createdAt   DateTime        @default(now())
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model OrderTracking {
+  id          String   @id @default(uuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status      String
+  description String?  @db.Text
+  location    String?
+  timestamp   DateTime @default(now())
+
+  @@index([orderId])
+  @@map("order_tracking")
+}
+
+model OrderReturn {
+  id             String       @id @default(uuid())
+  orderId        String
+  order          Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  returnNumber   String       @unique
+  status         ReturnStatus @default(REQUESTED)
+  reason         String
+  description    String?      @db.Text
+  refundAmount   Decimal      @db.Decimal(15, 2)
+  refundMethod   String?
+  trackingNumber String?
+  approvedBy     String?
+  approvedAt     DateTime?
+  rejectedReason String?      @db.Text
+  completedAt    DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([orderId])
+  @@index([returnNumber])
+  @@map("order_returns")
+}

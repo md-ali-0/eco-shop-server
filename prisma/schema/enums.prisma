@@ -1,0 +1,123 @@
+enum Role {
+  OWNER       // Platform owner (super admin)
+  ADMIN       // Platform administrator
+  MODERATOR   // Platform moderator
+  EDITOR      // Content editor
+  AUTHOR      // Content author
+  CUSTOMER    // Regular customer
+  VENDOR      // Vendor user
+}
+
+enum VendorRole {
+  OWNER       // Shop owner (full control)
+  ADMIN       // Shop admin (manage products, orders)
+  MODERATOR   // Shop moderator (customer service)
+  STAFF       // Shop staff (limited access)
+}
+
+enum VendorStatus {
+  PENDING     // Awaiting approval
+  ACTIVE      // Active and operational
+  SUSPENDED   // Temporarily suspended
+  REJECTED    // Application rejected
+  BANNED      // Permanently banned
+  INACTIVE    // Voluntarily inactive
+}
+
+enum ProductStatus {
+  DRAFT           // Not published
+  ACTIVE          // Available for sale
+  INACTIVE        // Temporarily unavailable
+  OUT_OF_STOCK    // No inventory
+  DISCONTINUED    // No longer sold
+}
+
+enum ProductType {
+  PHYSICAL    // Physical goods
+  DIGITAL     // Digital downloads
+  SERVICE     // Services
+}
+
+enum OrderStatus {
+  PENDING         // Payment pending
+  CONFIRMED       // Payment confirmed
+  PROCESSING      // Being prepared
+  SHIPPED         // In transit
+  DELIVERED       // Successfully delivered
+  COMPLETED       // Order completed
+  CANCELLED       // Cancelled before shipping
+  REFUNDED        // Payment refunded
+  FAILED          // Payment failed
+}
+
+enum PaymentStatus {
+  PENDING             // Awaiting payment
+  PROCESSING          // Payment processing
+  COMPLETED           // Payment successful
+  FAILED              // Payment failed
+  REFUNDED            // Full refund
+  PARTIALLY_REFUNDED  // Partial refund
+  CANCELLED           // Payment cancelled
+}
+
+enum PaymentMethod {
+  CREDIT_CARD
+  DEBIT_CARD
+  PAYPAL
+  STRIPE
+  BANK_TRANSFER
+  COD             // Cash on Delivery
+  WALLET          // Digital wallet
+  STORE_CREDIT    // Store credit
+}
+
+enum ShippingStatus {
+  PENDING
+  PICKED_UP
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  FAILED
+  RETURNED
+}
+
+enum ReturnStatus {
+  REQUESTED
+  APPROVED
+  REJECTED
+  IN_TRANSIT
+  RECEIVED
+  REFUNDED
+  COMPLETED
+}
+
+enum DiscountType {
+  PERCENTAGE      // X% off
+  FIXED_AMOUNT    // $X off
+  FREE_SHIPPING   // Free shipping
+  BOGO            // Buy one get one
+}
+
+
+enum NotificationType {
+  ORDER_UPDATE
+  PAYMENT_RECEIVED
+  SHIPPING_UPDATE
+  REVIEW_RECEIVED
+  LOW_STOCK
+  NEW_MESSAGE
+  PROMOTION
+  SYSTEM
+}
+
+enum StorageProvider {
+  LOCAL
+  S3
+  CLOUDINARY
+}
+
+enum ResetType {
+  LINK
+  OTP
+  BOTH
+}
